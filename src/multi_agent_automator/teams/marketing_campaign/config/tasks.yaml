@@ -1,0 +1,76 @@
+research_task:
+  description: >
+    Conduct comprehensive market research for {topic}. Your research must cover:
+
+    1. **Market Landscape**: Current market size, growth trends, and key players
+    2. **Competitor Analysis**: Top 3-5 competitors, their positioning, and marketing strategies
+    3. **Target Audience**: Demographics, psychographics, pain points, and buying behavior
+    4. **Trending Topics**: Current social media trends, hashtags, and conversations around {topic}
+    5. **Channel Recommendations**: Best marketing channels to reach the target audience
+
+    Use web search to find the most recent and relevant data.
+  expected_output: >
+    A structured market research report in markdown format containing:
+    - Executive summary (2-3 sentences)
+    - Market landscape overview with statistics
+    - Competitor analysis table
+    - Detailed target audience persona
+    - List of trending topics and hashtags
+    - Recommended marketing channels ranked by potential ROI
+  agent: researcher
+
+copywriting_task:
+  description: >
+    Using the market research provided, create compelling marketing copy for {topic}.
+    You must produce:
+
+    1. **Headlines**: 5 attention-grabbing headlines (mix of emotional, benefit-driven, and curiosity-based)
+    2. **Tagline**: One memorable tagline (under 10 words)
+    3. **Body Copy**: 3 variations of body copy (short/medium/long) for different ad formats
+    4. **CTAs**: 5 call-to-action variations
+    5. **Social Media Posts**: 3 posts each for Twitter/X, LinkedIn, and Instagram
+
+    Ensure copy aligns with the target audience identified in the research.
+  expected_output: >
+    A complete copywriting package in markdown format with all headlines, tagline,
+    body copy variations, CTAs, and social media posts. Each piece should include
+    a brief rationale explaining the creative choice.
+  agent: copywriter
+
+design_task:
+  description: >
+    Based on the market research and copywriting, develop the visual creative
+    direction for {topic}. You must deliver:
+
+    1. **Color Palette**: Primary and secondary colors with hex codes and rationale
+    2. **Typography**: Font pairing recommendations (heading + body) with fallbacks
+    3. **Visual Style**: Moodboard description covering photography style, illustration approach, and overall aesthetic
+    4. **Image Prompts**: 5 detailed AI image generation prompts (for DALL-E or Stable Diffusion) that can be used to create campaign visuals
+    5. **Layout Guidelines**: Brief notes on ad layout composition for key formats (social, banner, email)
+
+    Visual direction should complement the copy and resonate with the target audience.
+  expected_output: >
+    A visual creative brief in markdown format with color palette (hex codes),
+    typography specs, moodboard description, 5 ready-to-use image generation
+    prompts, and layout guidelines for at least 3 ad formats.
+  agent: art_director
+
+campaign_brief_task:
+  description: >
+    Synthesize all outputs from the research, copywriting, and design teams into
+    a final, unified campaign brief for {topic}. The brief should be structured as
+    a professional document that a marketing team can immediately act upon.
+
+    Include:
+    1. **Campaign Overview**: Objective, target audience, key message
+    2. **Research Highlights**: Top insights from market research
+    3. **Creative Assets**: Best headlines, copy, and CTAs selected from the copywriter's output
+    4. **Visual Direction**: Summary of design guidelines
+    5. **Channel Strategy**: Where and how to deploy the campaign
+    6. **Timeline**: Suggested 4-week rollout plan
+    7. **KPIs**: Key metrics to track campaign success
+  expected_output: >
+    A polished, executive-ready campaign brief in markdown format. The document
+    should be 800-1200 words, well-structured with headers and bullet points,
+    and ready to present to stakeholders.
+  agent: campaign_manager

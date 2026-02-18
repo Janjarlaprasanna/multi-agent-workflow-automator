@@ -1,0 +1,86 @@
+log_analysis_task:
+  description: >
+    Analyze the following pipeline error logs and produce a structured analysis:
+
+    ```
+    {log_content}
+    ```
+
+    Your analysis must include:
+    1. **Error Inventory**: List every distinct error with count and first/last occurrence
+    2. **Categorization**: Group errors by type (connection, timeout, schema, permission, OOM, data quality)
+    3. **Severity Assessment**: Rate each error category as CRITICAL, HIGH, MEDIUM, or LOW
+    4. **Timeline**: Identify when the errors started and any escalation patterns
+    5. **Affected Components**: Map which pipeline components are impacted
+  expected_output: >
+    A structured error analysis report in markdown with:
+    - Error summary table (error type, count, severity, first/last seen)
+    - Categorized error groups with sample log lines
+    - Timeline of events
+    - List of affected pipeline components
+  agent: log_analyzer
+
+root_cause_task:
+  description: >
+    Based on the log analysis provided, determine the root cause of the pipeline
+    failures. Consider:
+
+    1. **Dependency Chain**: Which error triggered first and what cascaded from it?
+    2. **Infrastructure State**: What infrastructure condition could cause this pattern?
+    3. **Historical Patterns**: Does this match known failure modes (shard splits,
+       checkpoint failures, throttling cascades, schema mismatches)?
+    4. **Correlation**: Are the errors correlated in time? Do they share a common cause?
+
+    Provide a clear root cause determination with supporting evidence from the logs.
+  expected_output: >
+    A root cause analysis report in markdown containing:
+    - Primary root cause (1-2 sentences)
+    - Evidence chain showing how the root cause led to observed errors
+    - Confidence level (HIGH/MEDIUM/LOW) with reasoning
+    - Any secondary contributing factors
+    - Diagram or description of the failure cascade
+  agent: root_cause_agent
+
+fix_suggestion_task:
+  description: >
+    Based on the root cause analysis, generate specific, actionable fixes.
+    For each fix provide:
+
+    1. **Immediate Fix**: What to do right now to restore service
+    2. **Config Changes**: Exact configuration changes with before/after values
+    3. **Code Patches**: Any code changes needed (with language-appropriate snippets)
+    4. **Rollback Plan**: How to revert if the fix causes issues
+    5. **Prevention**: Long-term changes to prevent recurrence
+
+    Prioritize fixes by impact and ease of implementation.
+  expected_output: >
+    A fix recommendation document in markdown with:
+    - Priority-ordered list of fixes (P0, P1, P2)
+    - For each fix: description, implementation steps, config/code snippets,
+      rollback procedure, and expected outcome
+    - Estimated time to implement each fix
+    - Risk assessment for each fix
+  agent: fix_suggester
+
+alert_generation_task:
+  description: >
+    Based on the identified issues and fixes, create production-ready alerting
+    configurations. Generate:
+
+    1. **PagerDuty Alert Rules**: Severity levels, escalation policies, and
+       alert descriptions for each identified issue type
+    2. **Slack Notification Templates**: Formatted messages for #data-pipeline-alerts
+       channel with relevant context, links, and suggested actions
+    3. **Monitoring Queries**: Prometheus/CloudWatch queries to detect these
+       specific failure patterns
+    4. **Dashboard Snippets**: Key metrics to add to the pipeline monitoring dashboard
+
+    Ensure alerts are actionable and include enough context for on-call engineers.
+  expected_output: >
+    An alerting configuration package in markdown containing:
+    - PagerDuty alert rules (JSON/YAML format)
+    - Slack message templates with Block Kit formatting
+    - 3-5 monitoring queries (Prometheus PromQL or CloudWatch Metrics syntax)
+    - Dashboard panel configurations
+    - Alert routing and escalation recommendations
+  agent: alert_generator

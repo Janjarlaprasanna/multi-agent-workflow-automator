@@ -1,0 +1,45 @@
+2025-12-15T08:00:01.234Z INFO  [kinesis-consumer-main] Starting Kinesis consumer for stream: user-events-prod
+2025-12-15T08:00:01.567Z INFO  [kinesis-consumer-main] Connected to 4 shards: [shard-000, shard-001, shard-002, shard-003]
+2025-12-15T08:00:02.001Z INFO  [flink-job-manager] Flink job user-event-processor started, parallelism=4
+2025-12-15T08:15:23.445Z WARN  [kinesis-consumer-shard-002] Shard iterator expired, re-fetching for shard-002
+2025-12-15T08:15:24.112Z WARN  [kinesis-consumer-shard-002] GetRecords returned 0 records, retrying in 500ms
+2025-12-15T08:17:45.678Z ERROR [kinesis-consumer-shard-002] ReadProvisionedThroughputExceededException: Rate exceeded for shard shard-002. Backing off for 1000ms.
+2025-12-15T08:17:46.890Z ERROR [kinesis-consumer-shard-003] ReadProvisionedThroughputExceededException: Rate exceeded for shard shard-003. Backing off for 1000ms.
+2025-12-15T08:17:47.234Z WARN  [flink-checkpoint-coordinator] Checkpoint 1247 triggering timeout, barrier not received from source-kinesis-002
+2025-12-15T08:18:01.567Z ERROR [kinesis-consumer-shard-002] ReadProvisionedThroughputExceededException: Rate exceeded for shard shard-002. Backing off for 2000ms.
+2025-12-15T08:18:02.345Z ERROR [flink-checkpoint-coordinator] Checkpoint 1247 FAILED: Expired before completing. Timeout: 60000ms
+2025-12-15T08:18:02.890Z WARN  [flink-task-manager-3] Backpressure detected on operator: json-deserializer[2], ratio: 0.87
+2025-12-15T08:18:15.123Z ERROR [flink-task-manager-2] java.lang.OutOfMemoryError: GC overhead limit exceeded
+2025-12-15T08:18:15.124Z ERROR [flink-task-manager-2] at com.fasterxml.jackson.databind.ObjectMapper.readValue(ObjectMapper.java:3482)
+2025-12-15T08:18:15.125Z ERROR [flink-task-manager-2] at com.company.pipeline.UserEventDeserializer.deserialize(UserEventDeserializer.java:45)
+2025-12-15T08:18:15.456Z FATAL [flink-task-manager-2] TaskManager 2 shutting down due to unrecoverable error
+2025-12-15T08:18:16.001Z ERROR [flink-job-manager] Task user-event-processor-2 (3/4) switched to FAILED state
+2025-12-15T08:18:16.234Z WARN  [flink-job-manager] Restarting task user-event-processor-2 (attempt 1/3)
+2025-12-15T08:18:30.567Z ERROR [s3-sink-writer] Failed to upload part to s3://data-lake-prod/user-events/2025/12/15/08/: SlowDown: Please reduce your request rate.
+2025-12-15T08:18:30.890Z ERROR [s3-sink-writer] S3 multipart upload failed for key: user-events/2025/12/15/08/part-00002-attempt-1.parquet
+2025-12-15T08:18:31.234Z WARN  [s3-sink-writer] Retrying S3 upload (attempt 2/5) with exponential backoff: 2000ms
+2025-12-15T08:18:45.678Z ERROR [schema-registry-client] Schema validation failed: Field 'user_preferences' expected type ARRAY but got STRING. Record ID: evt-8847291
+2025-12-15T08:18:45.890Z ERROR [schema-registry-client] Schema validation failed: Field 'user_preferences' expected type ARRAY but got STRING. Record ID: evt-8847305
+2025-12-15T08:18:46.123Z ERROR [schema-registry-client] Schema validation failed: Field 'user_preferences' expected type ARRAY but got STRING. Record ID: evt-8847312
+2025-12-15T08:18:46.456Z WARN  [dead-letter-queue] Routing 147 malformed records to DLQ: s3://data-lake-prod/dlq/user-events/2025-12-15/
+2025-12-15T08:19:01.123Z ERROR [kinesis-consumer-shard-002] ReadProvisionedThroughputExceededException: Rate exceeded for shard shard-002. Backing off for 4000ms.
+2025-12-15T08:19:02.456Z ERROR [kinesis-consumer-shard-003] ReadProvisionedThroughputExceededException: Rate exceeded for shard shard-003. Backing off for 4000ms.
+2025-12-15T08:19:15.789Z ERROR [flink-checkpoint-coordinator] Checkpoint 1248 FAILED: Expired before completing. Timeout: 60000ms
+2025-12-15T08:19:16.012Z WARN  [flink-checkpoint-coordinator] 2 consecutive checkpoint failures. Will trigger savepoint if next checkpoint fails.
+2025-12-15T08:19:30.345Z ERROR [flink-task-manager-2] java.lang.OutOfMemoryError: Java heap space
+2025-12-15T08:19:30.346Z ERROR [flink-task-manager-2] at java.util.Arrays.copyOf(Arrays.java:3236)
+2025-12-15T08:19:30.347Z ERROR [flink-task-manager-2] at com.company.pipeline.WindowAggregator.aggregate(WindowAggregator.java:112)
+2025-12-15T08:19:30.678Z FATAL [flink-task-manager-2] TaskManager 2 shutting down due to unrecoverable error
+2025-12-15T08:19:31.001Z ERROR [flink-job-manager] Task user-event-processor-2 (3/4) switched to FAILED state
+2025-12-15T08:19:31.234Z WARN  [flink-job-manager] Restarting task user-event-processor-2 (attempt 2/3)
+2025-12-15T08:19:45.567Z ERROR [s3-sink-writer] Failed to upload part to s3://data-lake-prod/user-events/2025/12/15/08/: SlowDown: Please reduce your request rate.
+2025-12-15T08:19:46.890Z ERROR [s3-sink-writer] S3 multipart upload abort triggered for key: user-events/2025/12/15/08/part-00002-attempt-2.parquet
+2025-12-15T08:20:01.123Z ERROR [flink-task-manager-2] java.lang.OutOfMemoryError: Java heap space
+2025-12-15T08:20:01.456Z FATAL [flink-task-manager-2] TaskManager 2 shutting down due to unrecoverable error
+2025-12-15T08:20:01.789Z ERROR [flink-job-manager] Task user-event-processor-2 (3/4) switched to FAILED state
+2025-12-15T08:20:02.012Z ERROR [flink-job-manager] Maximum restart attempts (3/3) reached for task user-event-processor-2. Job will FAIL.
+2025-12-15T08:20:02.345Z FATAL [flink-job-manager] Job user-event-processor FAILED. Triggering emergency savepoint.
+2025-12-15T08:20:03.678Z ERROR [flink-checkpoint-coordinator] Emergency savepoint FAILED: Cannot trigger savepoint while job is in FAILING state
+2025-12-15T08:20:05.001Z ERROR [alertmanager-client] Pipeline CRITICAL alert fired: user-event-processor job failed after 3 restart attempts
+2025-12-15T08:20:05.234Z WARN  [kinesis-consumer-main] Stopping all shard consumers due to job failure
+2025-12-15T08:20:06.567Z INFO  [metrics-reporter] Final metrics before shutdown: records_processed=1247823, records_failed=312, lag_ms=45230, checkpoint_failures=3
